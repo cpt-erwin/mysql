@@ -16,6 +16,14 @@
     "version": "9.6.0"
   },
   "8.4": {
+    "version": "8.4.8",
+    "debian": {
+      "architectures": [
+        "amd64"
+      ],
+      "suite": "bookworm",
+      "version": "8.4.8-1debian12"
+    },
     "oracle": {
       "architectures": [
         "amd64",
@@ -28,8 +36,7 @@
     "mysql-shell": {
       "repo": "https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9",
       "version": "8.4.8-1.el9"
-    },
-    "version": "8.4.8"
+    }
   },
   "8.0": {
     "version": "8.0.45",

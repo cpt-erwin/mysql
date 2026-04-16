@@ -66,10 +66,15 @@ for version in "${versions[@]}"; do
 
 	doc='{}'
 
-	if [ "$version" = '8.0' ]; then
+	if [ "$version" = '8.0' ] || [ "$version" = '8.4' ]; then
 		debianSuite="${debianSuites[$version]:-$defaultDebianSuite}"
+		debianRepo=$version
+		if [ "$version" = '8.4' ]; then
+      debianRepo="$debianRepo-lts"
+		fi
+
 		debianVersion="$(
-			curl -fsSL "https://repo.mysql.com/apt/debian/dists/$debianSuite/mysql-$version/binary-amd64/Packages.gz" \
+			curl -fsSL "https://repo.mysql.com/apt/debian/dists/$debianSuite/mysql-$debianRepo/binary-amd64/Packages.gz" \
 				| gunzip \
 				| awk -F ': ' '
 					$1 == "Package" {
